@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 /**
  * The site's own public address, when a build has one: `NEXT_PUBLIC_SITE_URL` (an origin such as
  * `https://emissions.example.org`, no path). It is what the canonical link, the sitemap and the
@@ -32,4 +34,19 @@ export function sitePaths(sectors: readonly string[]): string[] {
     "/methods/sectors/",
     ...sectors.map((sector) => `/methods/sectors/${sector}/`),
   ];
+}
+
+/**
+ * A route's own title and description, so search engines see each page as itself (every page
+ * once carried the site's one title, and Google folded /methodology/ into /methods/ as a
+ * duplicate). The canonical link stays the root layout's per-page "./"; the share card follows
+ * the page when the build has a public address.
+ */
+export function pageMetadata(title: string, description: string): Metadata {
+  const full = `${title} — Pakistan Air Quality Initiative emissions`;
+  return {
+    title: full,
+    description,
+    ...(SITE_URL ? { openGraph: { type: "website", url: "./", siteName: "Pakistan Air Quality Initiative", title: full, description } } : {}),
+  };
 }
